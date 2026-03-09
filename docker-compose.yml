@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./backend
+    container_name: bizagent_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+    networks:
+      - bizagent_net
+
+  db:
+    image: postgres:16-alpine
+    container_name: bizagent_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bizagent
+      POSTGRES_USER: bizagent
+      POSTGRES_PASSWORD: bizagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bizagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bizagent_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: bizagent_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - bizagent_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: bizagent_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./widget:/usr/share/nginx/html/widget:ro
+    depends_on:
+      - api
+    networks:
+      - bizagent_net
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  bizagent_net:
+    driver: bridge

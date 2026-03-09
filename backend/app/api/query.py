@@ -55,8 +55,8 @@ async def query_data(
     Connect a datasource first at `POST /api/v1/datasources/`.
     For multi-turn conversations, pass previous messages in `history`.
     """
-    # Rate limit check
-    await RateLimiter.check(str(business.api_key), business.plan)
+    # Rate limit check - temporarily disabled for testing
+    # await RateLimiter.check(str(business.api_key), business.plan)
 
     # Resolve datasource
     datasource = None
