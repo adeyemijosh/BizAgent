@@ -1,4 +1,4 @@
-# 🤖 BizAgent — AI Business Intelligence Agent
+# 🤖 BizAgent :AI Business Intelligence Agent
 
 > Turn your business data into plain English answers. No SQL. No dashboards. Just ask.
 
