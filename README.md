@@ -501,4 +501,4 @@ BizAgent grows with your business, from startup to enterprise, providing the int
 
 ---
 
-**Ready to get started?** [Contact us](mailto:info@bizagent.ai) for enterprise deployment options and custom integrations.
+**Ready to get started?** [Contact us](mailto:adeyemijoshua360@gmail.com) for enterprise deployment options and custom integrations.
